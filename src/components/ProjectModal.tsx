@@ -125,7 +125,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onS
   const updateTask = (index: number, field: keyof TaskFormData, value: any) => {
     setFormData(prev => ({
       ...prev,
-      tasks: prev.tasks.map((task, i) => 
+      tasks: prev.tasks.map((task, i) =>
         i === index ? { ...task, [field]: value } : task
       )
     }));
@@ -146,7 +146,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onS
   const addSubTask = (taskIndex: number) => {
     setFormData(prev => ({
       ...prev,
-      tasks: prev.tasks.map((task, i) => 
+      tasks: prev.tasks.map((task, i) =>
         i === taskIndex ? {
           ...task,
           subTasks: [...task.subTasks, { title: '' }]
@@ -158,10 +158,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onS
   const updateSubTask = (taskIndex: number, subTaskIndex: number, title: string) => {
     setFormData(prev => ({
       ...prev,
-      tasks: prev.tasks.map((task, i) => 
+      tasks: prev.tasks.map((task, i) =>
         i === taskIndex ? {
           ...task,
-          subTasks: task.subTasks.map((subTask, j) => 
+          subTasks: task.subTasks.map((subTask, j) =>
             j === subTaskIndex ? { ...subTask, title } : subTask
           )
         } : task
@@ -172,7 +172,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onS
   const removeSubTask = (taskIndex: number, subTaskIndex: number) => {
     setFormData(prev => ({
       ...prev,
-      tasks: prev.tasks.map((task, i) => 
+      tasks: prev.tasks.map((task, i) =>
         i === taskIndex ? {
           ...task,
           subTasks: task.subTasks.filter((_, j) => j !== subTaskIndex)

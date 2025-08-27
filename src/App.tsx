@@ -4,7 +4,6 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Login } from './components/Login';
 import { Dashboard } from './components/Dashboard';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { Testing } from './components/Testing';
 import { ProjectsManager } from './components/ProjectsManager';
 
 function AppRoutes() {
@@ -35,14 +34,6 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <Dashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/testing"
-        element={
-          <ProtectedRoute>
-            <Testing />
           </ProtectedRoute>
         }
       />

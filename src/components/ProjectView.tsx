@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { 
-  ArrowLeftIcon, 
-  PlusIcon, 
+import {
+  ArrowLeftIcon,
+  PlusIcon,
   ClockIcon,
   EllipsisVerticalIcon
 } from '@heroicons/react/24/outline';
@@ -39,7 +39,7 @@ export const ProjectView: React.FC<ProjectViewProps> = ({ project, onBack, onUpd
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | 'pending' | 'completed'>('all');
 
-  const colorClasses = getProjectColorClasses(project.color);
+  const colorClasses = getProjectColorClasses(project.color || 'blue');
 
   const handleTaskSave = (savedTask: Task) => {
     const updatedProject = {

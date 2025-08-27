@@ -40,7 +40,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onDelete
 }) => {
   const [showDropdown, setShowDropdown] = React.useState(false);
-  const colorClasses = getProjectColorClasses(project.color);
+  const colorClasses = getProjectColorClasses(project.color || 'blue');
 
   const getProjectProgress = () => {
     if (project.tasks.length === 0) return 0;
@@ -62,12 +62,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     ).length;
   };
 
-  const formatDate = (date: Date) => {
+  const formatDate = (date: Date | string) => {
+    const dateObj = typeof date === 'string' ? new Date(date) : date;
     return new Intl.DateTimeFormat('es-ES', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
-    }).format(date);
+    }).format(dateObj);
   };
 
   const handleDropdownClick = (e: React.MouseEvent) => {
@@ -199,7 +200,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <div className="flex items-center justify-between text-xs text-gray-500">
               <div className="flex items-center space-x-1">
                 <CalendarIcon className="h-3 w-3" />
-                <span>Actualizado {formatDate(project.updatedAt)}</span>
+                <span>Actualizado {formatDate(project.updated_at)}</span>
               </div>
 
               {project.is_archived && (

@@ -9,14 +9,14 @@ interface SubTaskListProps {
   compact?: boolean;
 }
 
-export const SubTaskList: React.FC<SubTaskListProps> = ({ 
-  subTasks, 
-  onToggleSubTask, 
+export const SubTaskList: React.FC<SubTaskListProps> = ({
+  subTasks,
+  onToggleSubTask,
   showCompleted = true,
-  compact = false 
+  compact = false
 }) => {
-  const filteredSubTasks = showCompleted 
-    ? subTasks 
+  const filteredSubTasks = showCompleted
+    ? subTasks
     : subTasks.filter(subTask => !subTask.completed);
 
   if (subTasks.length === 0) {
@@ -40,11 +40,11 @@ export const SubTaskList: React.FC<SubTaskListProps> = ({
           <span>{completedCount}/{totalCount} ({progressPercentage}%)</span>
         </div>
       )}
-      
+
       {/* Progress Bar */}
       {!compact && totalCount > 0 && (
         <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
-          <div 
+          <div
             className="bg-indigo-500 h-2 rounded-full transition-all duration-300"
             style={{ width: `${progressPercentage}%` }}
           ></div>
@@ -54,8 +54,8 @@ export const SubTaskList: React.FC<SubTaskListProps> = ({
       {/* SubTasks List */}
       <div className={`space-y-${compact ? '1' : '2'}`}>
         {filteredSubTasks.map((subTask) => (
-          <div 
-            key={subTask.id} 
+          <div
+            key={subTask.id}
             className={`flex items-center space-x-3 ${compact ? 'py-1' : 'py-2'} px-2 rounded hover:bg-gray-50 transition-colors`}
           >
             <button
@@ -70,23 +70,23 @@ export const SubTaskList: React.FC<SubTaskListProps> = ({
                 <CheckIconSolid className={`${compact ? 'h-2.5 w-2.5' : 'h-3 w-3'}`} />
               )}
             </button>
-            
-            <span 
+
+            <span
               className={`flex-1 ${compact ? 'text-xs' : 'text-sm'} ${
-                subTask.completed 
-                  ? 'line-through text-gray-500' 
+                subTask.completed
+                  ? 'line-through text-gray-500'
                   : 'text-gray-700'
               } transition-colors`}
             >
               {subTask.title}
             </span>
-            
+
             {/* Completion Status Badge */}
             {!compact && (
-              <span 
+              <span
                 className={`px-2 py-1 rounded-full text-xs font-medium ${
-                  subTask.completed 
-                    ? 'bg-green-100 text-green-800' 
+                  subTask.completed
+                    ? 'bg-green-100 text-green-800'
                     : 'bg-gray-100 text-gray-600'
                 }`}
               >
@@ -102,9 +102,9 @@ export const SubTaskList: React.FC<SubTaskListProps> = ({
         <div className="flex items-center justify-between text-xs text-gray-500 pt-1 border-t border-gray-100">
           <span>{completedCount} de {totalCount} completadas</span>
           <span className={`px-1.5 py-0.5 rounded text-xs ${
-            progressPercentage === 100 
-              ? 'bg-green-100 text-green-700' 
-              : progressPercentage > 50 
+            progressPercentage === 100
+              ? 'bg-green-100 text-green-700'
+              : progressPercentage > 50
                 ? 'bg-yellow-100 text-yellow-700'
                 : 'bg-gray-100 text-gray-600'
           }`}>

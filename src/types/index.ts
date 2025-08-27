@@ -37,18 +37,6 @@ export interface Project {
   updated_at: string; // Changed to string to match API
 }
 
-// Legacy interface for backward compatibility
-export interface LegacyProject {
-  id: string;
-  title: string;
-  description?: string;
-  color: ProjectColor;
-  archived: boolean;
-  tasks: Task[];
-  createdAt: Date;
-  updatedAt: Date;
-}
-
 export interface ProjectFormData {
   name: string; // Changed from 'title'
   description?: string;

@@ -27,7 +27,7 @@ export const ProjectsManager: React.FC = () => {
         setLoading(true);
         setError(null);
         const response = await listService.getLists();
-        
+
         if (response.success) {
           const convertedProjects = response.data.map(convertApiToProject);
           setProjects(convertedProjects);
@@ -59,7 +59,7 @@ export const ProjectsManager: React.FC = () => {
   const handleCreateProject = async (projectData: ProjectFormData) => {
     try {
       const response = await listService.createList(convertProjectToApi(projectData));
-      
+
       if (response.success) {
         const newProject = convertApiToProject(response.data);
         setProjects(prev => [...prev, newProject]);
@@ -75,7 +75,7 @@ export const ProjectsManager: React.FC = () => {
   const handleUpdateProject = async (updatedProject: Project) => {
     try {
       const response = await listService.updateList(updatedProject.id, convertProjectToApi(updatedProject));
-      
+
       if (response.success) {
         const updatedProjectFromApi = convertApiToProject(response.data);
         setProjects(prev => prev.map(p => p.id === updatedProjectFromApi.id ? updatedProjectFromApi : p));
@@ -103,7 +103,7 @@ export const ProjectsManager: React.FC = () => {
       };
 
       const response = await listService.updateList(projectId, updatedData);
-      
+
       if (response.success) {
         const updatedProject = convertApiToProject(response.data);
         setProjects(prev => prev.map(p => p.id === projectId ? updatedProject : p));
@@ -119,7 +119,7 @@ export const ProjectsManager: React.FC = () => {
   const handleDeleteProject = async (projectId: string) => {
     try {
       const response = await listService.deleteList(projectId);
-      
+
       if (response.success) {
         setProjects(prev => prev.filter(p => p.id !== projectId));
         if (selectedProject?.id === projectId) {
@@ -160,7 +160,7 @@ export const ProjectsManager: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navigation userInfo={user || undefined} onLogout={logout} />
-      
+
       {/* Header */}
       <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

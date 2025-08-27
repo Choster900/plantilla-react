@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Login } from './components/Login';
 import { Dashboard } from './components/Dashboard';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { Testing } from './components/Testing';
 
 function AppRoutes() {
   const { isAuthenticated, loading } = useAuth();
@@ -33,6 +34,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/testing"
+        element={
+          <ProtectedRoute>
+            <Testing />
           </ProtectedRoute>
         }
       />

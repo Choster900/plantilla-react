@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { UsersTable } from './UsersTable';
 import { userService } from '../services/userService';
 import { useAuth } from '../contexts/AuthContext';
@@ -35,6 +36,12 @@ export const Dashboard = () => {
             Dashboard
           </h1>
           <div className="flex items-center space-x-4">
+            <Link
+              to="/testing"
+              className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded transition duration-200"
+            >
+              Testing Route
+            </Link>
             <span className="text-gray-600">
               Bienvenido, {user?.first_name} {user?.last_name}
             </span>
